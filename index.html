@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff3d7f">
+<title>Spray Rush: Neon Ward</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- ===== HUD ===== -->
+<div id="hud" class="hidden">
+  <div id="hud-left">
+    <div id="score">0</div>
+    <div id="combo"></div>
+    <div class="meter"><span class="meter-label">HP</span><div class="bar"><div id="health-fill"></div></div></div>
+    <div class="meter"><span class="meter-label">BOOST</span><div class="bar"><div id="boost-fill"></div></div></div>
+    <div id="cans">🥫 0</div>
+  </div>
+  <div id="hud-right">
+    <div id="timer">5:00</div>
+    <div id="tags">TAGS 0/0</div>
+    <canvas id="minimap" width="150" height="150"></canvas>
+  </div>
+  <div id="popup"></div>
+  <div id="prompt"></div>
+  <div id="sequence"></div>
+  <button id="pause-btn" aria-label="Pause">❚❚</button>
+</div>
+
+<!-- ===== Touch controls ===== -->
+<div id="touch" class="hidden">
+  <div id="stick-zone"><div id="stick-base"><div id="stick-knob"></div></div></div>
+  <div id="touch-buttons">
+    <button class="tbtn" data-btn="trick" id="tb-trick">TRICK</button>
+    <button class="tbtn" data-btn="tag" id="tb-tag">TAG</button>
+    <button class="tbtn" data-btn="boost" id="tb-boost">BOOST</button>
+    <button class="tbtn big" data-btn="jump" id="tb-jump">JUMP</button>
+  </div>
+</div>
+
+<!-- ===== Title screen ===== -->
+<div id="title" class="overlay">
+  <div class="panel">
+    <h1 class="logo"><span>SPRAY</span><span>RUSH</span></h1>
+    <h2>NEON WARD</h2>
+    <p class="blurb">The Clampers want Kasa Heights gray. Skate the district, grind the wires and paint every marked wall before the clock runs out.</p>
+    <button id="start-btn" class="big-btn">SKATE IN</button>
+    <div class="controls">
+      <div><b>Move</b> WASD / Arrows</div>
+      <div><b>Jump</b> Space</div>
+      <div><b>Tag</b> E (near a marked wall)</div>
+      <div><b>Trick</b> F (in the air or on a rail)</div>
+      <div><b>Boost</b> Shift</div>
+      <div><b>Camera</b> C reset · <b>Music</b> M · <b>Pause</b> P / Esc</div>
+      <div class="small">Big tags: tap the arrows shown on screen. Jump on a Clamper drone to knock it out. Gamepads work too.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Pause ===== -->
+<div id="pause" class="overlay hidden">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <button id="resume-btn" class="big-btn">RESUME</button>
+    <button id="restart-btn2" class="big-btn alt">RESTART</button>
+    <button id="music-btn" class="big-btn alt">MUSIC: ON</button>
+  </div>
+</div>
+
+<!-- ===== End screen ===== -->
+<div id="end" class="overlay hidden">
+  <div class="panel">
+    <h2 id="end-title">DISTRICT PAINTED!</h2>
+    <div id="end-stats"></div>
+    <button id="restart-btn" class="big-btn">RIDE AGAIN</button>
+  </div>
+</div>
+
+<div id="loading" class="overlay"><div class="panel"><h2>LOADING…</h2></div></div>
+<div id="error" class="overlay hidden"><div class="panel"><h2>Oops</h2><p id="error-msg"></p></div></div>
+
+<script type="module">
+  import { boot } from './game.js';
+  boot().catch(err => {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('error').classList.remove('hidden');
+    document.getElementById('error-msg').textContent = String(err && err.message || err);
+    console.error(err);
+  });
+</script>
+</body>
+</html>
